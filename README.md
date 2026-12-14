@@ -1,45 +1,136 @@
-# Computational material for Arithmetic rigidity in Wirsing's problem
+# Arithmetic rigidity in Wirsing's problem
 
-Diego Marques. Proposed version 1.0.0, December 2026 (submission snapshot).
+**Diego Marques** · Universidade de Brasília
 
-This repository accompanies the article and its technical supplement. The article announces the uniform lower bounds 5/6 and 171/200 for the algebraic approximation exponent divided by the degree. The mathematical reductions are in the article and its supplement; the computational files implement the finite comparisons specified there. Keep the article and supplement with the submission. This repository is not an independent proof of the analytic reductions.
+*Computational companion to the manuscript*
 
-| Directory | Purpose |
-|---|---|
-| `computations_5_6` | Static rational certificate, Bernstein and Sturm verifiers, search generator, recorded executions |
-| `computations_855/sources` | Original C++17 generators/checkers for the smaller-degree tables, small degrees, and universal comparisons |
-| `computations_855/supplied`, `generated` | Original and regenerated exact input tables and supplied log |
-| `computations_855/independent_shiftcap` | Exact rational table verifier, traces, and results |
-| `computations_855/logs` and JSON records | Complete original execution records, including the 10-strip replacement and one redundant interrupted invocation |
-| `computations_855/COMPUTATIONAL_GUIDE.md` | Source-to-proof correspondence and acceptance rules |
-| `computations_855/INTEGER_RANGE_AUDIT.md` | Integer range bounds and rounding audit |
-| `verification_v2` | Limited re-execution and archive-consistency results from the consolidated revision |
+[Version 1.0.0](https://github.com/DiegoMarquesMath/wirsing-arithmetic-rigidity/releases/tag/v1.0.0) · [Reproduce the computations](#reproduce-the-computations) · [Verification records](#verification-records) · [Citation](#citation)
 
-The original computational directories are preserved byte-for-byte. Their SHA256 manifest records the supplied snapshot. Historical audit reports are provenance; no new independent audit of the entire analytic proof is implied.
+---
 
-## Quick verification (not a full universal replay)
+## Mathematical setting
 
-Requires Python 3 and a C++17 compiler supporting signed `__int128` and the signed-overflow sanitizer. From the repository root:
+Wirsing's problem asks whether $w_n^*(\xi)\ge n$ for every transcendental real number $\xi$ and every positive integer $n$. The exponent $w_n^*(\xi)$ measures approximation by real algebraic numbers of degree at most $n$.
+
+The accompanying manuscript obtains the bound
+
+$$
+w_n^*(\xi)\ge \frac{171}{200}\,n.
+$$
+
+The argument proceeds through the intermediate bound $5n/6$. It uses primitive polynomial relations, Hankel lattice covolumes and divisibility between consecutive polynomial families. The computations certify the finite inequalities obtained from the analytic reductions in the manuscript and its technical supplement.
+
+## Computational material
+
+| Component | Method | Files |
+| :--- | :--- | :--- |
+| **$5/6$** | Fixed rational certificate; Bernstein and Sturm verification | [Certificate and verifiers](computations_5_6/) |
+| **$171/200$** | Exact integer comparisons, with independent rational verification of auxiliary tables | [Source and replay guide](computations_855/README.md) |
+| **Verification records** | Archived executions and subsequent component checks | [Records and status](verification_v2/REVISION_STATUS.json) |
+
+For the correspondence between the mathematical inequalities and their implementation, see the [computational guide](computations_855/COMPUTATIONAL_GUIDE.md) and the [integer-range audit](computations_855/INTEGER_RANGE_AUDIT.md).
+
+## Reproduce the computations
+
+Use the versioned release for reproduction and citation. The default branch may receive documentation updates.
+
+```sh
+git clone --branch v1.0.0 https://github.com/DiegoMarquesMath/wirsing-arithmetic-rigidity.git
+cd wirsing-arithmetic-rigidity
+```
+
+**Requirements:** Python 3.9 or later. The refined computations additionally require a C++17 compiler (GCC or Clang) supporting signed `__int128` and, for instrumented runs, signed-integer-overflow diagnostics. Keep assertions enabled; do not use Python's `-O` flag or compile with `-DNDEBUG`.
+
+### 1. Verify the bound 5/6
+
+```sh
+cd computations_5_6
+python3 verify_certificate.py
+python3 verify_sturm.py
+cd ..
+```
+
+Both verifiers read the same fixed [rational certificate](computations_5_6/certificate.json). The first checks Bernstein positivity; the second independently uses Sturm sequences. Neither requires the search program or any third-party Python package.
+
+### 2. Check the auxiliary data and small degrees for 171/200
+
+From the repository root:
 
 ```sh
 python3 verify_quick.py
 ```
 
-On macOS, select `--compiler clang++` if supported. This script rechecks both static 5/6 verifiers, the independent table traces (32,560 boxes and 520,960 corner checks), the 17 small degrees, and original hashes and recorded coverage. It works in a temporary copy for the 855 files. It does not re-execute the universal comparison.
+This also checks the two $5/6$ verifiers, the auxiliary ordinary-exponent tables, degrees $3\le n\le19$, archived hashes and recorded universal coverage. Use `--compiler clang++` to select Clang if needed.
 
-## Full replay of 171/200
+The helper works on a temporary copy of the refined computational material. It **does not rerun the universal comparison**.
 
-Preserve the supplied original records and work in a separate copy. The replay overwrites its outputs.
+### 3. Replay the complete 171/200 comparison
+
+The following commands use a separate working copy so that the archived records remain unchanged. Run them from the repository root.
 
 ```sh
-cp -R computations_855 /tmp/wirsing855-replay
-cd /tmp/wirsing855-replay
+work="$(mktemp -d)"
+cp -R computations_855 "$work/"
+cd "$work/computations_855"
 python3 verify.py --partition-group3 --jobs 4 --sanitize
 python3 summarize_verification.py --require-complete
 ```
 
-Read `computations_855/README.md` for compiler flags, details of all 21 covered regions, and the closed partition replacement. All required comparisons must pass; unresolved branches must not be accepted. The selected archived full runs report 2,513 terminal boxes. The original universal executable constructs and verifies witnesses during execution; the summary logs are not a standalone independent certificate. `verify_quick.py` and the archive consistency script are not substitutes for this full replay or a proof audit. Keep assertions enabled and do not use Python `-O`.
+The supervisor rebuilds the programs from source, regenerates the auxiliary tables, checks the individual degrees and covers the full parameter domain for $n\ge20$. The partitioned mode replaces one region by ten closed strips without changing its mathematical domain. The full replay is computationally substantial; see the [detailed instructions](computations_855/README.md) for compiler options, acceptance rules and coverage.
+
+Success requires every required comparison to pass. An interrupted or unresolved branch is not a certificate.
+
+## Verification records
+
+The archived computations and subsequent component checks report:
+
+| Verification | Recorded result |
+| :--- | ---: |
+| Sturm positivity tests for $5/6$ | 8,412 tests on 2,804 nonempty intervals |
+| Independent rational checks of the two auxiliary tables | 32,560 boxes; 520,960 corner checks |
+| Individual degree comparisons for $171/200$ | All 17 degrees, from 3 to 19 |
+| Higher-degree parameter coverage | All 21 regions; 2,513 terminal boxes in the selected complete runs |
+
+The higher-degree total uses twenty original regions and the complete ten-strip replacement of the remaining region. The redundant interrupted unsplit run is retained for provenance and is not counted as a completed region. The [coverage summary](computations_855/verification_summary.json) records the selected runs.
+
+The original twenty regions and small-degree runs used signed-overflow checking; the first recorded replacement partition used an optimized build with assertions, without the overflow sanitizer. The integrated replay command above supports sanitizing the replacement strips as well.
+
+The subsequent [revision status](verification_v2/REVISION_STATUS.json) records successful re-execution of the static verifiers, independent table checks and individual degrees, together with archive integrity and coverage checks. It does not record a new complete universal replay. The individual checks were completed; a sequential test of the convenience wrapper was interrupted by the environment's time limit.
+
+**Scope.** The universal program constructs and checks comparison witnesses during execution. Its logs are records of that computation, not a standalone proof certificate. The independent table verifier checks the auxiliary tables, not the entire universal program. Neither these computations nor the archive audit independently establish the analytic reductions in the manuscript.
+
+## Repository map
+
+```text
+computations_5_6/      Fixed certificate and independent sign tests
+computations_855/      Refined comparison
+  sources/             C++17 source
+  supplied/            Original input tables
+  generated/           Regenerated tables
+  independent_shiftcap/ Rational table certificates and replayer
+  logs/                Archived execution records
+verification_v2/       Subsequent component checks
+verify_quick.py        Convenience verification entry point
+CITATION.cff           Citation metadata
+CITATION.bib           BibTeX reference
+```
+
+The original computational directories and their [SHA-256 manifest](computations_855/SHA256SUMS) are retained for reproducibility.
 
 ## Citation
 
-See `CITATION.cff` and `CITATION.bib`. This is a proposed local submission snapshot, not yet a published GitHub release or DOI deposit. Before releasing publicly, confirm the license and rights, choose the visibility, and review the historical reports/logs. After the actual version-specific DOI is issued, update the citation and the companion manuscript's `artifact-id.tex`. The paper references the archived computational material rather than a mutable branch. No license, DOI, or repository owner is asserted in this draft.
+D. Marques, *Arithmetic rigidity in Wirsing's problem: computational material*, version 1.0.0 (2026). [GitHub release](https://github.com/DiegoMarquesMath/wirsing-arithmetic-rigidity/releases/tag/v1.0.0).
+
+```bibtex
+@misc{MarquesComputations,
+  author = {Marques, Diego},
+  title  = {Arithmetic rigidity in {Wirsing}'s problem: computational material},
+  year   = {2026},
+  note   = {Version 1.0.0},
+  url    = {https://github.com/DiegoMarquesMath/wirsing-arithmetic-rigidity/releases/tag/v1.0.0}
+}
+```
+
+See [CITATION.cff](CITATION.cff) and [CITATION.bib](CITATION.bib). Cite the accompanying manuscript separately when referring to the mathematical results.
+
+For questions concerning reproduction, please use the repository's [issue tracker](https://github.com/DiegoMarquesMath/wirsing-arithmetic-rigidity/issues), indicating the release, compiler and relevant execution output.

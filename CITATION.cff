@@ -1,10 +1,12 @@
 cff-version: 1.2.0
-message: "If you use this computational material, please cite this version and the accompanying article by Diego Marques."
+message: "If you use this computational material, please cite the versioned release and the accompanying manuscript."
 authors:
   - family-names: Marques
     given-names: Diego
 title: "Arithmetic rigidity in Wirsing's problem: computational material"
 version: "1.0.0"
+date-released: "2026-12-14"
 type: software
-abstract: "Exact comparison code, certificates, input tables, independent verification traces and execution records for the bounds 5/6 and 171/200."
-# Add date-released, doi, url, repository-code and license after a real release.
+repository-code: "https://github.com/DiegoMarquesMath/wirsing-arithmetic-rigidity"
+url: "https://github.com/DiegoMarquesMath/wirsing-arithmetic-rigidity/releases/tag/v1.0.0"
+abstract: "Exact comparison code, rational certificates, auxiliary tables and execution records accompanying the bounds 5/6 and 171/200 in Wirsing's problem."
