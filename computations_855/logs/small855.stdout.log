@@ -1,0 +1,18 @@
+n=3 range=0..80000 grid=3 tests=11 leaf=1 least=4199
+n=4 range=0..60000 grid=4 tests=14 leaf=1 least=2480
+n=5 range=0..48000 grid=5 tests=20 leaf=1 least=1649
+n=6 range=0..40000 grid=6 tests=25 leaf=1 least=1141
+n=7 range=0..34000 grid=7 tests=32 leaf=1 least=750
+n=8 range=0..30000 grid=8 tests=40 leaf=1 least=602
+n=9 range=0..26000 grid=9 tests=52 leaf=1 least=305
+n=10 range=0..24000 grid=10 tests=73 leaf=1 least=220
+n=11 range=0..21000 grid=11 tests=117 leaf=1 least=54
+n=12 range=0..20000 grid=12 tests=248 leaf=2 least=6
+n=13 range=0..18000 grid=13 tests=224 leaf=2 least=6
+n=14 range=0..17000 grid=14 tests=296 leaf=3 least=6
+n=15 range=0..16000 grid=15 tests=333 leaf=3 least=6
+n=16 range=0..15000 grid=16 tests=482 leaf=3 least=6
+n=17 range=0..14000 grid=17 tests=554 leaf=4 least=6
+n=18 range=0..13000 grid=18 tests=778 leaf=9 least=2
+n=19 range=0..12000 grid=19 tests=1113 leaf=11 least=1
+All comparisons passed.

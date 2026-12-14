@@ -1,0 +1,43 @@
+{
+  "17": {
+    "B": "171/200",
+    "v_max": "17/1000",
+    "accepted_boxes": 16314,
+    "corners_checked": 261024,
+    "small_cells_with_complete_coverage": 1820,
+    "larger_degree_criteria": 210,
+    "table_shape": [
+      13,
+      351
+    ],
+    "exact_minimum_corner_margin": "29313541/52189200000000",
+    "matches_supplied_table": true,
+    "all_checks_passed": true,
+    "sha256": {
+      "table": "92ad08d67e6559cd92386d14e657c944e7f53860bf2032d1b1c55d3eaf777d48",
+      "trace": "360265ae4bf099f0af1af355fa68aeb6a8c2fdffd7d65a456af778303698bbe7"
+    }
+  },
+  "50": {
+    "B": "171/200",
+    "v_max": "1/20",
+    "accepted_boxes": 16246,
+    "corners_checked": 259936,
+    "small_cells_with_complete_coverage": 1820,
+    "larger_degree_criteria": 210,
+    "table_shape": [
+      13,
+      351
+    ],
+    "exact_minimum_corner_margin": "418608662686157/235692228158400000000",
+    "matches_supplied_table": true,
+    "all_checks_passed": true,
+    "sha256": {
+      "table": "6208487e61112da7bba605af6db9fa6f7e48cca482e8421048f153eac3ef8836",
+      "trace": "e3e0a78538bdbc22b894bb8c4feb6afa36d23f3bca38706be463949bed370976"
+    }
+  },
+  "replayer_sha256": "d500036b97e2fd5b775fefb71c6d9d72ebd039b24fec589644726dd350798013",
+  "trace_generator_sha256": "3906d710a9d4752888f4446a33f20c928d3c0bf024a95ec8d3f179819cb6dc2a",
+  "scope": "Independent Fraction evaluation and interval coverage of both ordinary-exponent tables; not a replay of universal855."
+}

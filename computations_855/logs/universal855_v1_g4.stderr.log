@@ -1,0 +1,7 @@
+0.00 1 nodes 0 calls (0 moving) 0 leaves (16800;0..55+0..300;0..40)
+0.65 2 nodes 51 calls (36 moving) 0 leaves (19644;0..55+0..300;0..20)
+2.06 3 nodes 118 calls (102 moving) 0 leaves (21291;0..55+0..300;0..10)
+15.86 4 nodes 527 calls (498 moving) 1 leaves (21291;0..55+0..300;10..20)
+29.66 5 nodes 805 calls (762 moving) 2 leaves (19644;0..55+0..300;20..40)
+31.11 6 nodes 841 calls (797 moving) 2 leaves (21207;0..55+0..300;20..30)
+40.73 7 nodes 1048 calls (993 moving) 3 leaves (21207;0..55+0..300;30..40)

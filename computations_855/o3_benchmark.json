@@ -1,0 +1,14 @@
+{
+  "name": "universal855_o3_benchmark_v3_g3",
+  "flags": [
+    "-std=c++17",
+    "-O3"
+  ],
+  "assertions_enabled": true,
+  "sanitizer": false,
+  "started_utc": "2026-12-14T01:06:43.313036+00:00",
+  "exit_status": 0,
+  "elapsed_seconds": 235.36232887599908,
+  "finished_utc": "2026-12-14T01:10:38.675611+00:00",
+  "stdout": "v3 group3 PASS 106.89s 4571 calls 0 moving 97 nodes 49 leaves least 2\n"
+}

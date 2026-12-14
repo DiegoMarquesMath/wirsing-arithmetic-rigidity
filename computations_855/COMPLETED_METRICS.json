@@ -1,0 +1,11 @@
+{
+  "universal_terminal_boxes": 2513,
+  "universal_trial_calls": 259509,
+  "moving_trial_calls": 58843,
+  "nodes": 4996,
+  "minimum_accepted_update_units": 1,
+  "cpu_seconds": 8676.49,
+  "original_regions": 20,
+  "replacement_strips": 10,
+  "scope": "Selected complete universal coverage; excludes interrupted original region and optional benchmark."
+}

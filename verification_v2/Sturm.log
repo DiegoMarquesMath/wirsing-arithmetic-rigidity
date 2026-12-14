@@ -1,0 +1,20 @@
+3 PASS terminal= 853/6000
+4 PASS terminal= 5809/40000
+5 PASS terminal= 2229/12500
+6 PASS terminal= 11447/60000
+7 PASS terminal= 3541/17500
+8 PASS terminal= 7457/40000
+9 PASS terminal= 1007/5000
+10 PASS terminal= 19103/100000
+11 PASS terminal= 5759/27500
+12 PASS terminal= 599/3000
+13 PASS terminal= 2891/13000
+14 PASS terminal= 29959/140000
+15 PASS terminal= 31093/150000
+16 PASS terminal= 4029/20000
+17 PASS terminal= 19153/85000
+18 PASS terminal= 2187/10000
+19 PASS terminal= 40733/190000
+common PASS terminal= 242711/1000000
+Sturm verification: 8412 polynomial tests on 2804 nonempty intervals.
+All degrees covered; certificate accepted.

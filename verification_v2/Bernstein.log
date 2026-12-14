@@ -1,0 +1,19 @@
+3 PASS trials= 4 positive strips= 7 terminal= 853/6000
+4 PASS trials= 5 positive strips= 11 terminal= 5809/40000
+5 PASS trials= 7 positive strips= 22 terminal= 2229/12500
+6 PASS trials= 8 positive strips= 30 terminal= 11447/60000
+7 PASS trials= 9 positive strips= 40 terminal= 3541/17500
+8 PASS trials= 9 positive strips= 43 terminal= 7457/40000
+9 PASS trials= 10 positive strips= 56 terminal= 1007/5000
+10 PASS trials= 10 positive strips= 61 terminal= 19103/100000
+11 PASS trials= 11 positive strips= 75 terminal= 5759/27500
+12 PASS trials= 11 positive strips= 83 terminal= 599/3000
+13 PASS trials= 12 positive strips= 99 terminal= 2891/13000
+14 PASS trials= 12 positive strips= 105 terminal= 29959/140000
+15 PASS trials= 12 positive strips= 111 terminal= 31093/150000
+16 PASS trials= 12 positive strips= 117 terminal= 4029/20000
+17 PASS trials= 13 positive strips= 142 terminal= 19153/85000
+18 PASS trials= 13 positive strips= 146 terminal= 2187/10000
+19 PASS trials= 13 positive strips= 153 terminal= 40733/190000
+common PASS trials= 27 positive strips= 1684 terminal= 242711/1000000
+All degrees covered; certificate accepted.

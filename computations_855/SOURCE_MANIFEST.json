@@ -1,0 +1,43 @@
+{
+  "sources_unchanged": true,
+  "executables_rebuilt_from_source": true,
+  "supplied_executables_not_used": true,
+  "files": [
+    {
+      "path": "sources/shiftcap.cpp",
+      "bytes": 3124,
+      "sha256": "33894ece4954e46b10d10cea182494c3e8f1c2ed3121422fdd2ae865450e2677",
+      "uploaded_filename": "shiftcap(2).cpp"
+    },
+    {
+      "path": "sources/small855.cpp",
+      "bytes": 6721,
+      "sha256": "c4dcf996a55fbecad45962a1774ae7c64ff263e72cb3d8a7c61dae4c89b5fd62",
+      "uploaded_filename": "small855(2).cpp"
+    },
+    {
+      "path": "sources/universal855.cpp",
+      "bytes": 22547,
+      "sha256": "a12f8c963714a95243f092552c65093f186e87aaf0313fe038fff3a9c15e5557",
+      "uploaded_filename": "universal855(2).cpp"
+    },
+    {
+      "path": "supplied/shiftcap855_17.h",
+      "bytes": 18865,
+      "sha256": "92ad08d67e6559cd92386d14e657c944e7f53860bf2032d1b1c55d3eaf777d48",
+      "uploaded_filename": "shiftcap855_17(2).h"
+    },
+    {
+      "path": "supplied/shiftcap855_50.h",
+      "bytes": 18865,
+      "sha256": "6208487e61112da7bba605af6db9fa6f7e48cca482e8421048f153eac3ef8836",
+      "uploaded_filename": "shiftcap855_50(2).h"
+    },
+    {
+      "path": "supplied/small.log",
+      "bytes": 926,
+      "sha256": "6878847db34f462ac6e85c7a55d612f062a7ff3dc4eb3ed561691db277c17ed1",
+      "uploaded_filename": "small(2).log"
+    }
+  ]
+}

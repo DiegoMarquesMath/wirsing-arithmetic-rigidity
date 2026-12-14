@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.tmp
+*.o
+*.out.tmp
+build/
+replay-work/
+*.synctex.gz

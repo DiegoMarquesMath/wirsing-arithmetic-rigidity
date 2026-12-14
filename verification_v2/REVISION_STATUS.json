@@ -1,0 +1,24 @@
+{
+  "main_source_from_user": "Texto colado(20261214-175623).txt",
+  "input_sha256": "8aff31d509e4dfa1b530de995837a9f96d6d4ff007001e356bfea86920b1e929",
+  "main_pages": 36,
+  "supplement_pages": 59,
+  "original_labels": 78,
+  "final_labels": 89,
+  "external_labels_referenced": 17,
+  "original_labels_preserved": true,
+  "computational_material_unchanged": true,
+  "supplement_source_unchanged": true,
+  "fresh_checks": {
+    "5_6_bernstein": "passed",
+    "5_6_sturm": "passed: 8412 tests on 2804 intervals",
+    "855_table17": "passed: 16314 boxes, 261024 corners",
+    "855_table50": "passed: 16246 boxes, 259936 corners",
+    "855_small": "passed: all 17 degrees, same as supplied log; overflow sanitizer enabled",
+    "855_archive_integrity": "passed",
+    "855_record_coverage": "passed: archived 21/21 regions",
+    "855_universal_full_replay": "not executed in this revision"
+  },
+  "math_scope": "Editorial and targeted mathematical consistency review; not a complete independent proof audit.",
+  "quick_helper": "Individual component checks completed. A sequential test of the convenience wrapper was interrupted by the environment timeout during the second table; all individual commands were already checked successfully."
+}

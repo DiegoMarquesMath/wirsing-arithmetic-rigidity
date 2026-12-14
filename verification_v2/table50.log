@@ -1,0 +1,27 @@
+validated 2000 boxes
+validated 4000 boxes
+validated 6000 boxes
+validated 8000 boxes
+validated 10000 boxes
+validated 12000 boxes
+validated 14000 boxes
+validated 16000 boxes
+{
+  "B": "171/200",
+  "v_max": "1/20",
+  "accepted_boxes": 16246,
+  "corners_checked": 259936,
+  "small_cells_with_complete_coverage": 1820,
+  "larger_degree_criteria": 210,
+  "table_shape": [
+    13,
+    351
+  ],
+  "exact_minimum_corner_margin": "418608662686157/235692228158400000000",
+  "matches_supplied_table": true,
+  "all_checks_passed": true,
+  "sha256": {
+    "table": "6208487e61112da7bba605af6db9fa6f7e48cca482e8421048f153eac3ef8836",
+    "trace": "e3e0a78538bdbc22b894bb8c4feb6afa36d23f3bca38706be463949bed370976"
+  }
+}
